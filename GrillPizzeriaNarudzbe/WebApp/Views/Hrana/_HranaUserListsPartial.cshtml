@@ -1,0 +1,61 @@
+﻿@model WebApp.ViewModels.SearchViewModel
+
+<div class="d-flex flex-column justify-content-between" style="min-height: 60vh; gap:2rem">
+    <div class="row">
+        @foreach (var item in Model.HranaList)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card card-user h-100 shadow d-flex flex-column">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn">
+                        <img src="~/images/@(string.IsNullOrEmpty(item.SlikaUrl) ? "no_image.jpg" : item.SlikaUrl) " class="card-img-top" alt="Hrana">
+                        <div class="card-body">
+                            <h5 class="card-title card-user">@item.Naziv</h5>
+                            <h6 class="card-subtitle card-user mb-2">@item.KategorijaNaziv</h6>
+                            <p class="card-text card-user">@item.Opis</p>
+                            <p><strong>Cijena:</strong> @item.Cijena.ToString("F2").€</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+
+            @if (Model.Page > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="@(Model.Page - 1)">Prethodna</a>
+                </li>
+            }
+
+            @for (int i = Model.FromPager; i <= Model.ToPager; i++)
+            {
+                var linkText = i.ToString();
+
+                @if (i == Model.Page)
+                {
+                    <li class="page-item active">
+                        <span class="page-link">@linkText</span>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@i">@linkText</a>
+                    </li>
+                }
+            }
+
+            @if (Model.Page < Model.LastPage)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="@(Model.Page + 1)">Sljedeća</a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+
+</div>

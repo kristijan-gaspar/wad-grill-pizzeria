@@ -1,0 +1,54 @@
+﻿@model WebApp.ViewModels.HranaDetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 border rounded bg-light p-2">
+            <h2 class="mb-4 border-bottom pb-3 rounded bg-light">Detalji hrane</h2>
+
+            <div class="text-center mb-4">
+                <img src="~/images/@(string.IsNullOrEmpty(Model.SlikaUrl) ? "no_image.jpg" : Model.SlikaUrl)"
+                     alt="Slika hrane" style="max-height: 10rem;" />
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3 fw-bold">Naziv</dt>
+                <dd class="col-sm-9">@Model.Naziv</dd>
+
+                <dt class="col-sm-3 fw-bold">Opis</dt>
+                <dd class="col-sm-9">@Model.Opis</dd>
+
+                <dt class="col-sm-3 fw-bold">Cijena</dt>
+                <dd class="col-sm-9">@Model.Cijena.ToString("F2") €</dd>
+
+                <dt class="col-sm-3 fw-bold">Kategorija</dt>
+                <dd class="col-sm-9">@Model.KategorijaNaziv</dd>
+
+                <dt class="col-sm-3 fw-bold">Alergeni</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Alergeni != null && Model.Alergeni.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var alergen in Model.Alergeni)
+                            {
+                                <li>@alergen</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Nema alergena</span>
+                    }
+                </dd>
+            </dl>
+
+            <div class="d-flex justify-content-start gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"> Uredi</a>
+                <a asp-action="Index" class="btn btn-secondary"> Natrag</a>
+            </div>
+        </div>
+    </div>
+</div>

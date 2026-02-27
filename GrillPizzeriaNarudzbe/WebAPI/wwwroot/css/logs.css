@@ -1,0 +1,104 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: black;
+}
+
+#logsContainer {
+    margin:auto;
+    padding:1em;
+    margin-top:2em;
+    border-radius:1em;
+    width: 60%;
+    height:90vh;
+    background-color: #f4f3f3;
+}
+
+
+h2 {
+    margin-bottom: .5em;
+    font-size: 2em;
+    color: #333;
+    text-align: center;
+}
+
+#controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.left-controls,
+.right-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#controls select{
+     padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius:.5em;
+}
+#controls button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background-color:lightskyblue;
+    color:white;
+    border-radius:.5em;
+    border:none
+}
+ #controls button:hover {
+    background-color: blue;
+ }
+
+#tableWrapper {
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid black;
+    border-radius: 6px;
+}
+
+#logsTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background-color: white;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+    #logsTable thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f0f0f0;
+        z-index: 1;
+    }
+
+    #logsTable th,
+    #logsTable td {
+        border: 1px solid #ccc;
+        padding: 0.75rem 1rem;
+        text-align: left;
+    }
+
+    #logsTable th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+
+    #logsTable tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+
+    #logsTable td:last-child {
+        word-break: break-word;
+        max-width: 400px;
+    }

@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Dobrodošli";
+}
+
+<div class="container mt-2">
+    <h2 class="mb-4">Dobrodošli u Grill&Pizzeria Narudžbe</h2>
+
+    <p>Odaberite iz naše ponude:</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <img src="~/images/pizza.jpg" class="card-img-top" alt="Pizza" style="max-height:30rem;"> 
+                <div class="card-body">
+                    <h5 class="card-title">Pizza</h5>
+                    <p class="card-text small">Hrskava, sočna, svježa – na klik do vas.</p>
+                    <a asp-controller="Hrana" asp-action="Index" asp-route-KategorijaId="1" class="btn btn-primary">Pogledaj</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <img src="~/images/grill.jpg" class="card-img-top" alt="Grill" style="max-height:17rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Grill</h5>
+                    <p class="card-text small">Ćevapi, pljeskavice i još mnogo toga.</p>
+                    <a asp-controller="Hrana" asp-action="Index" asp-route-KategorijaId="2" class="btn btn-primary">Pogledaj</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h">
+                <img src="~/images/burger.jpeg" class="card-img-top" alt="Burger" style="max-height:17rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Burgeri</h5>
+                    <p class="card-text small">Sočni burgeri – klasik koji nikad ne razočara.</p>
+                    <a asp-controller="Hrana" asp-action="Index" asp-route-KategorijaId="3" class="btn btn-primary">Pogledaj</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

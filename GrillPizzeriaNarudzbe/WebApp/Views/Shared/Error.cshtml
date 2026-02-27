@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Greška";
+}
+
+<h2>Dogodila se greška</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+else
+{
+    <p>Nepoznata greška.</p>
+}

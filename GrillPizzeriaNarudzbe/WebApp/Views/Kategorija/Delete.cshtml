@@ -1,0 +1,31 @@
+﻿@model WebApp.ViewModels.KategorijaViewModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Obriši kategoriju</h2>
+
+<div class="alert alert-warning">
+    Jeste li sigurni da želite obrisati ovu kategoriju?
+
+</div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="border p-3 rounded bg-light">
+                <dl class="row">
+                    <dt class="col-sm-3">Naziv</dt>
+                    <dd class="col-sm-9">@Model.Naziv</dd>
+                </dl>
+                <form asp-action="DeleteConfirmed" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">Odustani</a>
+                        <button type="submit" class="btn btn-danger">Obriši</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

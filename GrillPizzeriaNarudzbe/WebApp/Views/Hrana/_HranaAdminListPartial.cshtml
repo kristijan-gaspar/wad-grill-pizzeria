@@ -1,0 +1,77 @@
+﻿@model WebApp.ViewModels.SearchViewModel
+
+@if (!Model.HranaList.Any())
+{
+    <div class="alert alert-info">
+        Nema hrane.
+    </div>
+    return;
+}
+
+<div class="d-flex flex-column justify-content-between" style="min-height: 60vh; gap:2rem">
+    <table class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th> @Html.DisplayNameFor(model => model.HranaList.First().Naziv)</th>
+                <th> @Html.DisplayNameFor(model => model.HranaList.First().Opis)</th>
+                <th class="text-center"> @Html.DisplayNameFor(model => model.HranaList.First().Cijena)</th>
+                <th class="text-center"> @Html.DisplayNameFor(model => model.HranaList.First().KategorijaNaziv)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.HranaList)
+            {
+                <tr>
+                    <td>@item.Naziv</td>
+                    <td style="min-width:18rem;">@item.Opis</td>
+                    <td class="text-center">@item.Cijena.ToString("F2") €</td>
+                    <td class="text-center">@item.KategorijaNaziv</td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detalji</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Uredi</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Obriši</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+
+            @if (Model.Page > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="@(Model.Page - 1)">Prethodna</a>
+                </li>
+            }
+
+            @for (int i = Model.FromPager; i <= Model.ToPager; i++)
+            {
+                var linkText = i.ToString();
+
+                @if (i == Model.Page)
+                {
+                    <li class="page-item active">
+                        <span class="page-link">@linkText</span>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@i">@linkText</a>
+                    </li>
+                }
+            }
+
+            @if (Model.Page < Model.LastPage)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="@(Model.Page + 1)">Sljedeća</a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+</div>

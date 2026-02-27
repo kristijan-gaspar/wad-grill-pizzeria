@@ -1,0 +1,82 @@
+﻿@model WebApp.ViewModels.AlergenViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mx-auto">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+<h2>Uredi alergen</h2>
+<hr />
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="border p-3 rounded bg-light">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <div class="form-group">
+                        <label asp-for="Naziv" class="control-label"></label> 
+                        <input asp-for="Naziv" class="form-control mt-2" />
+                        <span asp-validation-for="Naziv" class="text-danger"></span>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <input type="submit" value="Spremi" class="btn btn-primary" />
+                        <a asp-action="Index" class="btn btn-secondary">Natrag</a>
+                    </div>
+                </form>
+                @if (Model.Hrana != null && Model.Hrana.Any())
+                {
+
+                    <h5>Povezana jela:</h5>
+                    <div style="max-height: 35vh; overflow-y: auto; padding: 8px; border-radius: 4px;">
+                        <ul class="list-group">
+                            @foreach (var jelo in Model.Hrana)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @jelo.Naziv
+                                    <form asp-action="RemoveAlergenFromFood" method="post" class="m-0">
+                                        <input type="hidden" name="alergenId" value="@Model.Id" />
+                                        <input type="hidden" name="hranaId" value="@jelo.Id" />
+                                        <button type="submit" class="btn btn-link text-danger p-0" title="Ukloni">
+                                            <i class="bi bi-x-circle"></i>
+                                        </button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+
+                }
+                else
+                {
+                    <div class="row justify-content-center mt-5 w-100">
+                        <div class="col-md-5 w-100">
+                            <div class="alert alert-info" style="font-size:1rem">Ovaj alergen nije povezan ni s jednim jelom.</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

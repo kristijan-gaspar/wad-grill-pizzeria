@@ -1,0 +1,64 @@
+﻿@model IEnumerable<WebApp.ViewModels.KorisnikViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nema korisnika!</div>
+}
+else
+{
+    <div class="container mt-4">
+        <h1>Popis korisnika</h1>
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table">
+                <tr class="text-center">
+                    <th>@Html.DisplayNameFor(model => model.KorisnickoIme)</th>
+                    <th>@Html.DisplayNameFor(model => model.Uloga)</th>
+                    <th>@Html.DisplayNameFor(model => model.Email)</th>
+                    <th>@Html.DisplayNameFor(model => model.BrojStavkiNarudzbe)</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var korisnik in Model)
+                {
+                    <tr class="text-center">
+                        <td>@korisnik.KorisnickoIme</td>
+                        <td>@korisnik.Uloga</td>
+                        <td>@korisnik.Email</td>
+                        <td >@korisnik.BrojStavkiNarudzbe</td>
+                        <td>
+                            @if (korisnik.Uloga != "Admin")
+                            {
+                                <a asp-action="Details" asp-route-id="@korisnik.Id" class="btn btn-sm btn-primary">Detalji</a>
+                                <form asp-action="Delete" asp-route-id="@korisnik.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger btn-sm">Ukloni</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+}
+
+

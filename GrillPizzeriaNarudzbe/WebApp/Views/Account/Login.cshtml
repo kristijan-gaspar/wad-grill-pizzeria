@@ -1,0 +1,41 @@
+﻿@model WebApp.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="d-flex justify-content-center align-items-center " style="margin-top:10rem;">
+    <div class="card shadow p-4" style="min-width: 400px;">
+        <h3 class="text-center mb-3">Prijava</h3>
+
+        <form asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="mb-3">
+                <label asp-for="KorisnickoIme" class="form-label"></label>
+                <input asp-for="KorisnickoIme" class="form-control" />
+                <span asp-validation-for="KorisnickoIme" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Lozinka" class="form-label"></label>
+                <input asp-for="Lozinka" type="password" class="form-control" />
+                <span asp-validation-for="Lozinka" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">Prijava</button>
+            </div>
+
+            <div class="text-center">
+                <a asp-action="Register" class="text-decoration-none small">Nemate račun? Registrirajte se</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

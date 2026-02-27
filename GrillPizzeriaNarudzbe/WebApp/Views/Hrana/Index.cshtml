@@ -1,0 +1,108 @@
+﻿@model WebApp.ViewModels.SearchViewModel
+
+@{
+    ViewData["Title"] = "Hrana";
+
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mx-auto">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.HranaList.Any())
+{
+    <div class="alert alert-info">
+        Nema hrane.
+    </div>
+    return;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div mb-3">
+                <h1>Hrana</h1>
+                <div>
+                    <form id="search-form" method="get" class="mb-3 ">
+                        <div class="d-flex gap-3 mb-4">
+                            <input type="text" name="Naziv" class="form-control" style="width:25rem" placeholder="Pretraži prema nazivu..."/>
+
+                            <select name="KategorijaId" asp-items="Model.Kategorije" class="form-select w-25">
+                                <option value="">Sve Kategorije</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+
+                </div>
+                @if (isAdmin)
+                {
+                    <a asp-action="Create" class="btn btn-success mb-2"><i class="bi bi-plus-circle"></i> Dodaj</a>
+                }
+            </div>
+
+            <div id="hrana-list-container">
+                @if (isAdmin)
+                {
+                    <partial name="_HranaAdminListPartial" model="Model" />
+                }
+                else
+                {
+                    <partial name="_HranaUserListsPartial" model="Model" />
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function loadPage(page) {
+            const form = $('#search-form');
+            const data = form.serialize() + '&Page=' + page;
+
+            console.log(data);
+
+            $.ajax({
+                url: '/Hrana/SearchPartial',
+                method: 'GET',
+                data: data,
+                success: function (html) {
+                    $('#hrana-list-container').html(html);
+                },
+                error: function () {
+                    alert('Došlo je do greške pri dohvaćanju podataka.');
+                }
+            });
+        }
+
+
+        $(document).ready(function () {
+            $('#search-form').submit(function (e) {
+                e.preventDefault();
+                loadPage(1);
+            });
+
+            $(document).on('click', '.pagination a', function (e) {
+                e.preventDefault();
+                const page = $(this).data('page');
+                loadPage(page);
+            });
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,131 @@
+﻿@model WebApp.ViewModels.NarudzbaViewModel
+
+@{
+    ViewData["Title"] = "Košarica";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@if (!Model.Stavke.Any())
+{
+    <div class="alert alert-info">Vaša košarica je prazna.</div>
+}
+else
+{
+    <div class="container mt-4 w-75">
+        <h1>Košarica</h1>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Količina</th>
+                    <th>Cijena</th>
+                    <th>Ukupno</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var stavka in Model.Stavke)
+                {
+                    <tr>
+                        <td>@stavka.Naziv</td>
+                        <td>@stavka.Kolicina</td>
+                        <td>@stavka.Cijena.ToString("F2") €</td>
+                        <td>@(stavka.Ukupno.ToString("F2")) €</td>
+                        <td>                          
+                            <button type="button"
+                                    class="btn btn-sm btn-warning"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#editModal"
+                                    data-hrana-id="@stavka.HranaId"
+                                    data-naziv="@stavka.Naziv"
+                                    data-kolicina="@stavka.Kolicina"
+                                    data-cijena="@stavka.Cijena.ToString("F2")">
+                                <i class="bi bi-pencil"></i> Uredi
+                            </button>
+                            <form asp-action="Remove" asp-route-hranaId="@stavka.HranaId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Ukloni</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-start">
+            <h3>Ukupno: @Model.UkupnaCijena.ToString("F2") €</h3>
+        </div>
+        <div class="mt-4">
+            <a href="#" class="btn btn-success">Nastavi na plaćanje</a>
+            <a asp-action="Index" asp-controller="Hrana" class="btn btn-secondary">Nazad</a>
+        </div>
+    </div>
+}
+
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <form asp-controller="Narudzba" asp-action="Edit" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Uredi stavku</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="HranaId" id="modal-hrana-id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Naziv</label>
+                        <input type="text" class="form-control" id="modal-naziv" disabled />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cijena</label>
+                        <input type="text" class="form-control" id="modal-cijena" disabled />
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal-kolicina" class="form-label">Količina</label>
+                        <input type="number" class="form-control" id="modal-kolicina" name="Kolicina" min="1" max="20" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
+                    <button type="submit" class="btn btn-primary">Spremi</button>
+                </div>
+            </form>
+        </div>  
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const editModal = document.getElementById('editModal');
+
+        editModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;  
+
+            const hranaId = button.getAttribute('data-hrana-id');
+            const naziv = button.getAttribute('data-naziv');
+            const kolicina = button.getAttribute('data-kolicina');
+            const cijena = button.getAttribute('data-cijena');
+
+            document.getElementById('modal-hrana-id').value = hranaId;
+            document.getElementById('modal-naziv').value = naziv;
+            document.getElementById('modal-kolicina').value = kolicina;
+            document.getElementById('modal-cijena').value = cijena;
+        });
+    </script>
+
+}
+
+

@@ -1,0 +1,74 @@
+﻿@model WebApp.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+<div class="d-flex justify-content-center align-items-center mt-5 ">
+    <div class="card shadow p-4" style="max-width: 40rem; width: 100%">
+        <h3 class="text-center mb-4">Registracija</h3>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="KorisnickoIme" class="form-label"></label>
+                        <input asp-for="KorisnickoIme" class="form-control" />
+                        <span asp-validation-for="KorisnickoIme" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Ime" class="form-label"></label>
+                        <input asp-for="Ime" class="form-control" />
+                        <span asp-validation-for="Ime" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Prezime" class="form-label"></label>
+                        <input asp-for="Prezime" class="form-control" />
+                        <span asp-validation-for="Prezime" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Telefon" class="form-label"></label>
+                        <input asp-for="Telefon" class="form-control" />
+                        <span asp-validation-for="Telefon" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Lozinka" class="form-label"></label>
+                        <input asp-for="Lozinka" type="password" class="form-control" />
+                        <span asp-validation-for="Lozinka" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PotvrdaLozinke" class="form-label"></label>
+                        <input asp-for="PotvrdaLozinke" type="password" class="form-control" />
+                        <span asp-validation-for="PotvrdaLozinke" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid mt-3">
+                <button type="submit" class="btn btn-success">Registriraj se</button>
+            </div>
+
+            <div class="text-center mt-3">
+                <a asp-action="Login" class="text-decoration-none small">Već imate račun? Prijavite se</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,84 @@
+﻿@model WebApp.ViewModels.KorisnikViewModel
+
+@{
+    ViewData["Title"] = "Detalji korisnika";
+}
+
+<div class="container mt-5">
+    <div class="row align-items-stretch">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm mb-3">
+                <div class="card-header bg-primary text-white">
+                    Detalji korisnika
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Korisničko ime</dt>
+                        <dd class="col-sm-8">@Model.KorisnickoIme</dd>
+                        <dt class="col-sm-4">Ime</dt>
+                        <dd class="col-sm-8">@Model.Ime</dd>
+                        <dt class="col-sm-4">Prezime</dt>
+                        <dd class="col-sm-8">@Model.Prezime</dd>
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+                        <dt class="col-sm-4">Telefon</dt>
+                        <dd class="col-sm-8">@Html.Raw(!string.IsNullOrWhiteSpace(Model.Telefon) ? Model.Telefon : "<span class='text-muted'>Nema</span>")</dd>
+                        <dt class="col-sm-4">Uloga</dt>
+                        <dd class="col-sm-8">@Model.Uloga</dd>
+                        <dt class="col-sm-4">Ukupno stavki</dt>
+                        <dd class="col-sm-8">@Model.BrojStavkiNarudzbe</dd>
+                    </dl>
+                </div>
+            </div>
+            <a asp-action="Index" asp-controller="Admin" class="btn btn-secondary">Nazad</a>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm mb-3">
+                <div class="card-header bg-warning">
+                    <strong>Narudžbe</strong>
+                </div>
+                <div class="card-body p-2">
+                @if (Model.Narudzbe.Any())
+                {
+                    @foreach (var narudzba in Model.Narudzbe)
+                    {
+                            <div class="mb-4">
+                                <strong>Narudžba</strong> – @narudzba.Datum.ToString("g") <br />
+                                <strong>Ukupno: </strong> @narudzba.UkupnaCijena.ToString("F2") €
+             
+                                <div class="table-responsive mt-2" style="max-height: 19rem; overflow-y: auto;">
+                                    <table class="table table-sm table-bordered">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Hrana</th>
+                                                <th class="text-center">Cijena</th>
+                                                <th class="text-center">Količina</th>
+                                                <th class="text-center">Ukupno</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach (var stavka in narudzba.Stavke)
+                                        {
+                                                <tr>
+                                                    <td>@stavka.Naziv</td>
+                                                    <td class="text-center">@stavka.Cijena.ToString("F2") €</td>
+                                                    <td class="text-center">@stavka.Kolicina</td>
+                                                    <td class="text-center">@stavka.Ukupno.ToString("F2") €</td>
+                                                </tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    }
+                }
+                else
+                {
+                        <p class="text-muted">Korisnik nema narudžbi.</p>
+                }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

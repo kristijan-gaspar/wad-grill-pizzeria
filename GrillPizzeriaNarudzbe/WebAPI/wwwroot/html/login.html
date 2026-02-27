@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../css/login.css">
+
+    <title>LogIn</title>
+</head>
+<body>
+    <div id="logIn">
+        <form id="logIn-Form">
+            <h2>PRIJAVA</h2>
+            <div class="input-container">
+                <label for="UserName">Korisničko ime</label>
+                <input type="text" id="UserName" name="username" required>
+
+                <label for="UserPassword">Lozinka</label>
+                <input type="password" id="UserPassword" name="password" required>
+                <p id="errorMessage"></p>
+            </div>
+
+            <div class="button">
+                <button type="submit" class="submit-btn">Prijavi se</button>
+            </div>
+        </form>
+     </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+</html>

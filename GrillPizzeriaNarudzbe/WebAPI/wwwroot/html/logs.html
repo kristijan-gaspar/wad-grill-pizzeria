@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../css/logs.css">
+    <title>Logs</title>
+</head>
+<body>
+
+    <div id="logsContainer">
+        <h2>Popis logova</h2>
+        <div id="controls">
+            <div class="left-controls">
+                <label for="countSelect">Prikaži:</label>
+                <select id="countSelect">
+                    <option value="10" selected>10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                </select>
+                <button id="showLogs">Prikaži</button>
+            </div>
+
+            <div class="right-controls">
+                <button id="logOut">Odjava</button>
+            </div>
+        </div>
+
+        <div id="tableWrapper">
+            <table id="logsTable">
+                <thead>
+                    <tr>
+                        <th>Razina</th>
+                        <th>Poruka</th>
+                        <th>Vrijeme</th>
+                    </tr>
+                </thead>
+                  <tbody>
+
+                  </tbody>
+            </table>
+        </div>
+       
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/logs.js"></script>
+
+</body>
+</html>

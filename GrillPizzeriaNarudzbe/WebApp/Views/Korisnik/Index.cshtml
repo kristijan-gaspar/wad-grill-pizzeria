@@ -1,0 +1,124 @@
+﻿@model WebApp.ViewModels.KorisnikProfilViewModel
+
+@{
+    ViewData["Title"] = "Profil";
+}
+
+<div class="container mt-5">
+    <div class="col-md-6 mx-auto">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-primary text-white">
+                Detalji korisnika
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Korisničko ime:</dt>
+                    <dd class="col-sm-8" id="view-KorisnickoIme">@Model.KorisnickoIme</dd>
+                    <dt class="col-sm-4">Ime:</dt>
+                    <dd class="col-sm-8" id="view-Ime">@Model.Ime</dd>
+                    <dt class="col-sm-4">Prezime:</dt>
+                    <dd class="col-sm-8" id="view-Prezime">@Model.Prezime</dd>
+                    <dt class="col-sm-4">Email:</dt>
+                    <dd class="col-sm-8" id="view-Email">@Model.Email</dd>
+                    <dt class="col-sm-4">Telefon:</dt>
+                    <dd class="col-sm-8" id="view-Telefon">
+                        @Html.Raw(!string.IsNullOrWhiteSpace(Model.Telefon) ? Model.Telefon : "<span class='text-muted small'>Nema</span>")
+                    </dd>
+                </dl>
+                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal">
+                    <i class="bi bi-pencil"></i> Uredi
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog    ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Uredi profil</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <input type="hidden" name="Id" value="@Model.Id" />
+                    <div class="mb-1">
+                        <label class="form-label">Korisničko ime</label>
+                        <input type="text" name="KorisnickoIme" class="form-control" value="@Model.KorisnickoIme" />
+                        <span class="text-danger-modal small" id="err-KorisnickoIme"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Ime</label>
+                        <input type="text" name="Ime" class="form-control" value="@Model.Ime" />
+                        <span class="text-danger-modal small" id="err-Ime"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Prezime</label>
+                        <input type="text" name="Prezime" class="form-control" value="@Model.Prezime" />
+                        <span class="text-danger-modal small" id="err-Prezime"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="Email" class="form-control" value="@Model.Email" />
+                        <span class="text-danger-modal small" id="err-Email"></span>
+                    </div>
+                    <div class="mb-1">
+                        <label class="form-label">Telefon</label>
+                        <input type="text" name="Telefon" class="form-control" value="@Model.Telefon" />
+                        <span class="text-danger-modal small" id="err-Telefon"></span>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
+                        <input type="submit" value="Spremi" class="btn btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#editModal').on('show.bs.modal', function () {
+                $('.text-danger-modal').text('');
+            });
+
+            $("#editProfileForm").submit(function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: "/Korisnik/Update",
+                    method: "PUT",
+                    data: $(this).serialize(),
+                    success: function (res) {
+                       
+                        $(".text-danger-modal").text("");
+                        if (res.success) {
+                            $("#view-KorisnickoIme").text(res.data.korisnickoIme);
+                            $("#view-Ime").text(res.data.ime);
+                            $("#view-Prezime").text(res.data.prezime);
+                            $("#view-Email").text(res.data.email);
+                            $("#view-Telefon").html(res.data.telefon || "<span class='text-muted small'>Nema</span>");
+
+                            $("#editModal").modal('hide');
+
+                        } else if (res.success == false) {
+                            for (const key in res.errors) {
+                                $("#err-" + key).text(res.errors[key][0]);
+                            }
+                        } else {
+                            alert("Greška: " + res.message);
+                        }
+                    },
+                    error: function () {
+                        alert("Greška u mreži.");
+                    }
+                });
+            });
+        });
+    </script>
+
+}

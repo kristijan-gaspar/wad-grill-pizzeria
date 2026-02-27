@@ -1,0 +1,43 @@
+﻿@model WebApp.ViewModels.AlergenViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5  border rounded bg-light p-2">
+            <h2>Detalji alergena</h2>
+            <hr />
+            <dl class="row">
+                <dt class="col-md-4">
+                   <label asp-for="Naziv" class="form-label"></label>
+                </dt>
+                <dd class="col-md-8">
+                    <span>@Model.Naziv</span>
+                </dd>
+            </dl>
+            <h5 class="mt-4">Povezana jela:</h5>
+            <div style="max-height: 35vh; overflow-y: auto; padding: 8px; border-radius: 4px;">
+                @if (Model.Hrana != null && Model.Hrana.Any())
+                {
+                    <ul class="list-group mb-3">
+                        @foreach (var jelo in Model.Hrana)
+                        {
+                            <li class="list-group-item">@jelo.Naziv</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">Ovaj alergen nije povezan ni s jednim jelom.</p>
+                }
+            </div>
+
+            <div class="d-flex justify-content-start gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Uredi</a>
+                <a asp-action="Index" class="btn btn-secondary">Natrag</a>
+            </div>
+        </div>
+    </div>
+</div>
